@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)file:///C:/Users/Ernes/OneDrive/Documentos/brainrots_kesito.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test de Branrot — Circo Psicodélico</title>
+<style>
+  /* Reset ligero */
+  * {box-sizing: border-box; margin:0; padding:0; font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial;}
+  html,body{height:auto;overflow:auto;}
+  body{
+    background: radial-gradient(circle at 10% 10%, #fff0d4 0%, rgba(255,255,255,0) 20%),
+                repeating-linear-gradient(45deg, #ffebcc 0 40px, #ffe4b5 40px 80px),
+                linear-gradient(180deg,#ffefd5,#ffd6e0 60%);
+    color:#111;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+  }
+
+  /* Card */
+  .stage {
+    width:100%;
+    max-width:980px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,250,240,0.95));
+    border-radius:20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+    overflow:hidden;
+    transform: translateZ(0);
+    position:relative;
+  }
+
+  /* Circus top banner */
+  .banner {
+    background: linear-gradient(90deg,#ffc857,#ff7b7b,#9ad3bc,#837be0);
+    background-size: 300% 300%;
+    animation: bannerShift 8s linear infinite;
+    padding:28px 20px;
+    display:flex;
+    gap:16px;
+    align-items:center;
+  }
+  @keyframes bannerShift {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+  .logo {
+    font-size:26px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#fff;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .logo .emoji {
+    font-size:36px;
+    transform: rotate(-8deg);
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.2));
+  }
+  .subtitle {
+    margin-left:auto;
+    color:#fff;
+    font-weight:600;
+    opacity:0.95;
+  }
+
+  /* Main content */
+  .content {
+    display:flex;
+    gap:24px;
+    padding:28px;
+  }
+  .left {
+    flex: 1 1 520px;
+  }
+  .right {
+    width:320px;
+    min-width:220px;
+  }
+
+  .intro {
+    margin-bottom:18px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.2));
+    padding:14px;
+    border-radius:12px;
+    border: 1px dashed rgba(0,0,0,0.06);
+  }
+  .intro h1 {
+    font-size:20px;
+    margin-bottom:6px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+  }
+  .intro p { opacity:0.85; font-size:14px; }
+
+  /* Question card */
+  .q {
+    background: linear-gradient(180deg,#fff,#fffaf0);
+    border-radius:14px;
+    padding:14px;
+    margin-bottom:12px;
+    border:1px solid rgba(0,0,0,0.04);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+  .q h3 { font-size:16px; margin-bottom:8px; display:flex; align-items:center; gap:10px;}
+  .options { display:flex; flex-wrap:wrap; gap:8px; }
+  .option {
+    padding:10px 12px;
+    border-radius:10px;
+    background:linear-gradient(180deg,#fff,#fff7f0);
+    cursor:pointer;
+    border:2px solid transparent;
+    min-width:150px;
+    text-align:center;
+    font-weight:600;
+    transition: transform .12s ease, box-shadow .12s, border-color .12s;
+  }
+  .option:hover { transform: translateY(-4px); box-shadow:0 14px 30px rgba(0,0,0,0.08);}
+  .option.selected {
+    border-color:#ff6b6b;
+    box-shadow: 0 20px 40px rgba(255,107,107,0.12);
+    transform: translateY(-6px) scale(1.02);
+    background: linear-gradient(180deg,#fff7f7,#fff0f0);
+  }
+
+  /* Submit */
+  .submitRow { display:flex; gap:12px; align-items:center; margin-top:10px; }
+  .btn {
+    padding:12px 18px;
+    border-radius:12px;
+    border:0;
+    cursor:pointer;
+    font-weight:800;
+    letter-spacing:0.6px;
+    background:linear-gradient(90deg,#ff6b6b,#ffb86b);
+    color:white;
+    box-shadow: 0 12px 30px rgba(255,107,107,0.12);
+    transition: transform .12s;
+  }
+  .btn:active { transform: translateY(2px); }
+  .btn.secondary {
+    background:linear-gradient(90deg,#7bd389,#87e3f8);
+    color:#004;
+    font-weight:700;
+  }
+
+  /* Right panel - result preview */
+  .panel {
+    position:sticky;
+    top:32px;
+    padding:14px;
+    background: linear-gradient(180deg,#fffdfc,#fffaf7);
+    border-radius:12px;
+    border:1px solid rgba(0,0,0,0.04);
+  }
+  .panel h4 { margin-bottom:8px; font-size:15px;}
+  .preview {
+    height:200px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+    font-size:18px;
+    text-align:center;
+    padding:12px;
+    color:#222;
+    background: repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0 6px, rgba(0,0,0,0.00) 6px 12px);
+  }
+
+  /* Result modal */
+  .resultOverlay {
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,0.45);
+    z-index:999;
+    padding:20px;
+  }
+  .resultCard {
+    width:100%;
+    max-width:640px;
+    background:linear-gradient(180deg,#fff9f6,#fff);
+    border-radius:18px;
+    padding:26px;
+    text-align:center;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    transform: rotate(-1deg);
+    animation: popIn .35s ease;
+  }
+  @keyframes popIn { from{ transform: translateY(20px) scale(.98) rotate(-2deg); opacity:0 } to { transform:translateY(0) scale(1) rotate(-1deg); opacity:1 } }
+  .resultCard h2 { font-size:28px; margin-bottom:8px; }
+  .resultCard p { font-weight:800; font-size:16px; margin-bottom:14px; }
+  .resultCard .closeBtn {
+    display:inline-block; padding:10px 16px; border-radius:12px; background:#ff7b7b; color:#fff; font-weight:900; cursor:pointer;
+  }
+
+  /* small footer */
+  .foot {
+    padding:14px 28px; font-size:12px; color:#222; opacity:0.75; display:flex; gap:12px; align-items:center; justify-content:space-between;
+  }
+
+  /* responsive */
+  @media (max-width:900px){
+    .content{flex-direction:column;}
+    .right{width:100%;}
+  }
+</style>
+<style>html,body{height:auto!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important;} </style>
+</head>
+<body>
+  <div class="stage" role="application" aria-label="Test Branrot circo">
+    <div class="banner">
+      <div class="logo"><span class="emoji">🎪</span>BRANROT CIRCUS</div>
+      <div class="subtitle">Test de Branrot — Revela tu caos interior</div>
+    </div>
+
+    <div class="content">
+      <div class="left">
+        <div class="intro">
+          <h1>🧠 Test de Branrot Definitivo — Circo Psicodélico</h1>
+          <p>Responde con rapidez. Es todo absurdo. Cuando termines pulsa <strong>REVELAR</strong> y el circo te dirá quién eres.</p>
+        </div>
+
+        <!-- QUESTIONS -->
+        <div id="questions">
+
+          <!-- Q1 -->
+          <div class="q" data-q="1">
+            <h3>1 — ¿Te gusta la playa?</h3>
+            <div class="options">
+              <div class="option selected" data-value="chimp">Sí, arena en el alma</div>
+              <div class="option" data-value="delfren">Solo si hay burbujas sabias</div>
+              <div class="option" data-value="trala">Prefiero cantar sobre ella</div>
+              <div class="option" data-value="spag">¿Tiene salsa?</div>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="q" data-q="2">
+            <h3>2 — ¿Qué harías si ves un helicóptero?</h3>
+            <div class="options">
+              <div class="option selected" data-value="pingu">Le aplaudo con traje</div>
+              <div class="option" data-value="bmb">Le tiro una carcajada feroz</div>
+              <div class="option" data-value="vacca">Le digo "muu" al espacio</div>
+              <div class="option" data-value="tumtum">Grito "TUM TUM SAHUR"</div>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="q" data-q="3">
+            <h3>3 — ¿Qué opinas de los plátanos?</h3>
+            <div class="options">
+              <div class="option" data-value="chimp">Oro comestible (plátano forever)</div>
+              <div class="option" data-value="straw">Fresa-elefante se ofende</div>
+              <div class="option selected" data-value="trala">Son ritmo, tararí</div>
+              <div class="option" data-value="spag">Me los como con salsa</div>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="q" data-q="4">
+            <h3>4 — Si pudieras ser un animal por un día, serías…</h3>
+            <div class="options">
+              <div class="option" data-value="chimp">Un mono hiperactivo</div>
+              <div class="option" data-value="pingu">Un pingüino elegante</div>
+              <div class="option" data-value="delfren">Un pez filósofo</div>
+              <div class="option selected" data-value="bmb">Un cocodrilo samba</div>
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="q" data-q="5">
+            <h3>5 — ¿Qué snack representa tu espíritu?</h3>
+            <div class="options">
+              <div class="option" data-value="spag">Spaguetti al dente</div>
+              <div class="option" data-value="straw">Dulce y peligroso</div>
+              <div class="option" data-value="trala">Golosina que canta</div>
+              <div class="option selected" data-value="tumtum">Pedazo de roca energético</div>
+            </div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="q" data-q="6">
+            <h3>6 — ¿Qué te causa más paz interior?</h3>
+            <div class="options">
+              <div class="option selected" data-value="delfren">Una burbuja con sabiduría</div>
+              <div class="option" data-value="pingu">Caminar con traje y caer con estilo</div>
+              <div class="option" data-value="trala">Una canción sin letra</div>
+              <div class="option" data-value="vacca">Flotar en un anillo</div>
+            </div>
+          </div>
+
+          <!-- Q7 -->
+          <div class="q" data-q="7">
+            <h3>7 — ¿Cómo reaccionas ante el caos?</h3>
+            <div class="options">
+              <div class="option" data-value="drago">Lo incendio con dramatismo</div>
+              <div class="option" data-value="chimp">Lo uso para trepar</div>
+              <div class="option selected" data-value="bmb">Me río y muerdo</div>
+              <div class="option" data-value="trala">Canto y me uno</div>
+            </div>
+          </div>
+
+          <!-- Q8 -->
+          <div class="q" data-q="8">
+            <h3>8 — ¿Qué canción describe tu mente?</h3>
+            <div class="options">
+              <div class="option selected" data-value="trala">Tralaleloooo sin fin</div>
+              <div class="option" data-value="pingu">Maldito vals elegante</div>
+              <div class="option" data-value="tumtum">Percusión tribal: tum tum</div>
+              <div class="option" data-value="spag">Salsa sentimental</div>
+            </div>
+          </div>
+
+          <!-- Q9 -->
+          <div class="q" data-q="9">
+            <h3>9 — ¿Qué criatura te representa más?</h3>
+            <div class="options">
+              <div class="option selected" data-value="straw">Strawberry Elphant</div>
+              <div class="option" data-value="bmb">Bmbardinho Cocodrilo</div>
+              <div class="option" data-value="vacca">La Vacca Saturno</div>
+              <div class="option" data-value="tralalitos">Los Tralalelitos</div>
+            </div>
+          </div>
+
+          <!-- Q10 -->
+          <div class="q" data-q="10">
+            <h3>10 — ¿Cómo te describirías en una palabra?</h3>
+            <div class="options">
+              <div class="option" data-value="spag">Enredado</div>
+              <div class="option" data-value="delfren">Sabio</div>
+              <div class="option" data-value="drago">Explosivo</div>
+              <div class="option selected" data-value="tumtum">Pesado</div>
+            </div>
+          </div>
+
+          <div class="submitRow">
+            <button id="revealBtn" class="btn" type="button">REVELAR MI BRANROT</button>
+            <button id="resetBtn" class="btn secondary" type="button">REINICIAR</button>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="panel">
+          <h4>PREVIEW RÁPIDO</h4>
+          <div class="preview" id="previewBox"><div style="font-size:14px; font-weight:900;">ERES TUM TUMG SAHUR.<br><span style="font-weight:700; font-size:13px; opacity:0.9;">Roca. Retumbo. Existencia pesada.</span></div></div>
+          <div style="margin-top:12px; font-size:13px; opacity:0.85;">
+            <strong>Consejo:</strong> Selecciona una opción por pregunta. Cuando reveles, te mostraremos uno de los 11 Branrots.
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="panel" style="margin-top:12px;">
+          <h4>LISTA DE POSIBLES BRANROTS</h4>
+          <ul style="margin-top:8px; font-weight:700; list-style:none; padding-left:0; line-height:1.6;">
+            <li>🐒 CHIMPACINNI BANNANINI</li>
+            <li>🐧 PINGUINOTTO ELEGANZÉ</li>
+            <li>🔥 DRAGORCHIS CAÓTICUS</li>
+            <li>🪨 TUM TUMG SAHUR</li>
+            <li>🎶 TRALALELO TRALÁ</li>
+            <li>🌊 DELFRÉN MÍSTICO</li>
+            <li>🍓 STRAWBERRY ELPHANT</li>
+            <li>🐊 BMBARDINHO COCODRILO</li>
+            <li>🪐 VACCA SATURNO SATURNITA</li>
+            <li>🎵 LOS TRALALELITOS</li>
+            <li>🍝 SPAGUETTI TOLETI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div>🎪 Branrot Circus — 2025</div>
+      <div style="opacity:0.9">Hecho por tu asistente de caos favorito</div>
+    </div>
+  </div>
+
+  <!-- RESULT OVERLAY -->
+  <div class="resultOverlay" id="resultOverlay" role="dialog" aria-modal="true" style="display: none;">
+    <div class="resultCard" role="document">
+      <h2 id="resultTitle">ERES TRALALELO TRALÁ.</h2>
+      <p id="resultText">Canción. Eco. No sentido.</p>
+      <div style="display:flex; gap:12px; justify-content:center;">
+        <div class="closeBtn" id="closeResult">ACEPTAR</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  // Branrot messages (caótico y corto)
+  const RESULT_TEXTS = {
+    chimp: { title: 'ERES CHIMPACINNI BANNANINI.', text: 'Potasio. Gritos. Selva.' },
+    pingu: { title: 'ERES PINGUINOTTO ELEGANZÉ.', text: 'Frío. Traje. Resbalón con clase.' },
+    drago: { title: 'ERES DRAGORCHIS CAÓTICUS.', text: 'Fuego. Drama. Destrucción en cereal.' },
+    tumtum: { title: 'ERES TUM TUMG SAHUR.', text: 'Roca. Retumbo. Existencia pesada.' },
+    trala: { title: 'ERES TRALALELO TRALÁ.', text: 'Canción. Eco. No sentido.' },
+    delfren: { title: 'ERES DELFRÉN MÍSTICO.', text: 'Agua. Consejo. Burbuja sabia.' },
+    straw: { title: 'ERES STRAWBERRY ELPHANT.', text: 'Fresa. Trompa. Peligro dulce.' },
+    bmb: { title: 'ERES BMBARDINHO COCODRILO.', text: 'Exploto. Mordisco. Carcajada.' },
+    vacca: { title: 'ERES VACCA SATURNO SATURNITA.', text: 'Muu. Anillo. Universo lento.' },
+    tralalitos: { title: 'ERES LOS TRALALELITOS.', text: 'Coro. Caos. Infancia eterna.' },
+    spag: { title: 'ERES SPAGUETTI TOLETI.', text: 'Salsa. Enredo. Filosofía al dente.' }
+  };
+
+  // Option interaction
+  const optionEls = document.querySelectorAll('.option');
+  optionEls.forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      const parent = opt.closest('.q');
+      // deselect siblings
+      parent.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+      opt.classList.add('selected');
+      updatePreview();
+    });
+  });
+
+  function updatePreview(){
+    const preview = document.getElementById('previewBox');
+    // count selections
+    const selections = Array.from(document.querySelectorAll('.q')).map(q=>{
+      const s = q.querySelector('.option.selected');
+      return s ? s.getAttribute('data-value') : null;
+    }).filter(x=>x);
+    if(selections.length===0){
+      preview.textContent = 'El circo espera tu convicción. 🎪';
+      return;
+    }
+    // show random chosen from current selections (fun preview)
+    const rand = selections[Math.floor(Math.random()*selections.length)];
+    const msg = RESULT_TEXTS[rand];
+    preview.innerHTML = '<div style="font-size:14px; font-weight:900;">' + (msg ? msg.title + '<br><span style="font-weight:700; font-size:13px; opacity:0.9;">' + msg.text + '</span>' : rand) + '</div>';
+  }
+
+  // Reveal logic
+  document.getElementById('revealBtn').addEventListener('click', ()=>{
+    // collect selections
+    const selected = Array.from(document.querySelectorAll('.q')).map(q=>{
+      const s = q.querySelector('.option.selected');
+      return s ? s.getAttribute('data-value') : null;
+    });
+    // if any unanswered ask user quickly (fancy effect)
+    if(selected.some(x=>x===null)){
+      // quick shake effect
+      const firstEmpty = document.querySelector('.q [data-value]:not(.selected)')?.closest('.q');
+      if(firstEmpty){
+        firstEmpty.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}], {duration:420});
+      }
+      alert('¡Completa todas las preguntas, porfa! El circo no acepta medias respuestas.');
+      return;
+    }
+
+    // tally
+    const tally = {};
+    selected.forEach(k=>{
+      tally[k] = (tally[k]||0) + 1;
+    });
+    // find max
+    let max = 0;
+    Object.values(tally).forEach(v=>{ if(v>max) max=v; });
+    const winners = Object.keys(tally).filter(k=>tally[k]===max);
+    const finalKey = winners[Math.floor(Math.random()*winners.length)]; // random if tie
+
+    showResult(finalKey);
+  });
+
+  function showResult(key){
+    const overlay = document.getElementById('resultOverlay');
+    const title = document.getElementById('resultTitle');
+    const text = document.getElementById('resultText');
+    const data = RESULT_TEXTS[key] || {title:'ERES UN MISTERIO', text:'Circo en mantenimiento.'};
+    title.textContent = data.title;
+    text.textContent = data.text;
+    overlay.style.display = 'flex';
+  }
+
+  document.getElementById('closeResult').addEventListener('click', ()=>{
+    document.getElementById('resultOverlay').style.display = 'none';
+  });
+
+  // Reset button
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    document.querySelectorAll('.option.selected').forEach(o=>o.classList.remove('selected'));
+    updatePreview();
+    // tiny flash
+    const card = document.querySelector('.stage');
+    card.animate([{opacity:0.92},{opacity:1}], {duration:280});
+  });
+
+  // keyboard accessibility: press number keys to select for current question (nice-to-have)
+  // (1-4 map to first 4 options of the first unanswered question)
+  document.addEventListener('keydown', (e)=>{
+    const key = e.key;
+    if(!/^[1-4]$/.test(key)) return;
+    const qEls = Array.from(document.querySelectorAll('.q'));
+    const firstUnanswered = qEls.find(q=>!q.querySelector('.option.selected'));
+    if(!firstUnanswered) return;
+    const idx = parseInt(key,10) - 1;
+    const opts = firstUnanswered.querySelectorAll('.option');
+    if(opts[idx]) opts[idx].click();
+  });
+
+})();
+</script>
+
+
+</body></html>
